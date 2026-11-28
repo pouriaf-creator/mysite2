@@ -15,6 +15,8 @@ def contact_view(request):
     if request.method == 'POST':
         form = ContactForm(request.POST)
         if form.is_valid():
+            # contact = form.save(commit=False)
+            # contact.name = 'Anonymous'
             form.save()
             messages.add_message(request,messages.SUCCESS,'your ticket is successfully')
         else:
@@ -33,7 +35,6 @@ def newsletter_view(request):
         return HttpResponseRedirect('/')
     
     
-
 
 
 def test_view(request):
