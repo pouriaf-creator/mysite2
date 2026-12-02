@@ -236,6 +236,7 @@
                 <a class="posts-title" href="{% url 'blog:single' post.id %}"> <h3>{{post.title}}</h3></a>
                 <p class="excert">
                 {{post.content|truncatewords:2}}
+                <!-- {{post.content|snippet:20}} -->
                   <!-- {{post.content|truncatechars:100}} -->
                   <!-- {{post.image.url}} -->
                 </p>

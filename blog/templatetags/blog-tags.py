@@ -5,7 +5,8 @@ from blog.models import Category
 register = template.Library()
 
 
-@register.simple_tag(name='totalposts')
+
+@register.simple_tag(name="totalposts")
 def function():
     posts = Post.objects.filter(status=1).count()
     return posts
@@ -19,7 +20,7 @@ def function():
 
 @register.filter
 def snippet(value,arg=30):
-    return value[:arg] + " ..."
+    return value[:arg]
 
 
 @register.inclusion_tag('blog/blog-popular-post.html')
